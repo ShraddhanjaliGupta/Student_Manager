@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">STUDENT RECORDS</p>
+        <h1>Student Manager</h1>
+        <p class="subtitle">Add and manage your student details in one place.</p>
+      </div>
+      <div class="count-card">
+        <span class="count-label">All Students</span>
+        <strong id="studentCount">0</strong>
+      </div>
+    </header>
+
+    <section class="panel form-panel">
+      <div class="section-heading">
+        <div>
+          <h2 id="formHeading">Add a student</h2>
+          <p>Enter the student's information below.</p>
+        </div>
+      </div>
+
+      <form id="studentForm">
+        <div class="form-grid">
+          <label>
+            <span>Name</span>
+            <input type="text" id="std_name" name="std_name" placeholder="Enter student name" required />
+          </label>
+          <label>
+            <span>Mobile number</span>
+            <input type="tel" id="std_phn" name="std_phn" placeholder="Enter mobile number"
+                   inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required />
+          </label>
+          <label class="full-width">
+            <span>Address</span>
+            <input type="text" id="std_add" name="std_add" placeholder="Enter address" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+          <button type="button" class="btn btn-light hidden" id="cancelEditBtn">Cancel</button>
+          <p id="formMessage" class="message" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="students-section">
+      <div class="section-heading list-heading">
+        <div>
+          <h2>All students</h2>
+          <p>Student details saved in your MockAPI.</p>
+        </div>
+      </div>
+      <div id="studentsList" class="students-list">
+        <p class="empty-state">Loading students...</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
